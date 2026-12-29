@@ -78,7 +78,6 @@
       padding-bottom: 10px;
     }
 
-    /* Linha do tempo */
     .timeline {
       position: relative;
       padding-left: 28px;
@@ -87,9 +86,7 @@
       gap: 24px;
     }
 
-    .timeline-item {
-      position: relative;
-    }
+    .timeline-item { position: relative; }
 
     .timeline-item::before {
       content: "";
@@ -129,7 +126,6 @@
     }
     a:hover { text-decoration: underline; }
 
-    /* Grid de mapas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -154,20 +150,9 @@
       display: block;
     }
 
-    .card-body {
-      padding: 16px;
-    }
-
-    .card-body h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-    }
-
-    .card-body p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    .card-body { padding: 16px; }
+    .card-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card-body p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 
     .method-note {
       margin-top: 20px;
@@ -178,7 +163,6 @@
       font-size: 0.93rem;
     }
 
-    /* Expertises */
     .skills {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -192,18 +176,9 @@
       background: var(--bg);
     }
 
-    .skill-box strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
+    .skill-box strong { display: block; margin-bottom: 6px; color: var(--ink); }
+    .skill-box span { font-size: 0.92rem; color: var(--muted); }
 
-    .skill-box span {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Publicações */
     .pubs {
       margin: 0;
       padding-left: 20px;
@@ -218,7 +193,6 @@
       margin-top: 24px;
     }
 
-    /* Modal simples para ampliar mapa */
     dialog {
       border: none;
       border-radius: 12px;
@@ -328,10 +302,10 @@
         </article>
 
         <article class="card">
-          <img src="mapa_05_fogo.png" alt="Uso do SWIR Sentinel-2 para detecção de áreas queimadas">
+          <img src="mapa_05_fogo.png" alt="Mapa de cianetação e impacto na água em Terra Indígena">
           <div class="card-body">
-            <h3>Detecção de Áreas Queimadas (SWIR – Sentinel-2)</h3>
-            <p>Caracterização espectral de fogo ativo e cicatrizes de queimada.</p>
+            <h3>Cianetação e Qualidade da Água em TI</h3>
+            <p>Análise espacial do uso de cianeto associado ao garimpo e seus impactos hídricos sobre o território indígena.</p>
           </div>
         </article>
       </div>
