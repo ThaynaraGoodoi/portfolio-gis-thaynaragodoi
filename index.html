@@ -6,16 +6,21 @@
   <title>Portfólio – Análises de Geoprocessamento | Thaynara Godoi</title>
   <style>
     :root {
-      --bg: #f6f7f5;
-      --surface: #ffffff;
-      --ink: #1b2420;
-      --muted: #526059;
-      --accent: #1f5c3e;
-      --accent-soft: #e7f0eb;
-      --border: #dce3de;
+      --bg: #0b1110;
+      --bg-hero: radial-gradient(circle at 75% 40%, #153528 0%, #0b1110 60%);
+      --surface: #121a17;
+      --surface-alt: #16221e;
+      --ink: #eef4f1;
+      --muted: #9cb0a7;
+      --accent: #3ecf8e;
+      --accent-dark: #1f5c3e;
+      --accent-soft: rgba(62, 207, 142, 0.14);
+      --border: #23332c;
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -25,59 +30,157 @@
       line-height: 1.6;
     }
 
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Hero com globo girando */
+    .hero {
+      background: var(--bg-hero);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px;
+      overflow: hidden;
     }
 
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px;
-      margin-bottom: 32px;
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .contact-bar { justify-content: center; }
+      .hero-nav { justify-content: center; }
     }
 
     .badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid rgba(62, 207, 142, 0.35);
       font-weight: 600;
-      font-size: 0.85rem;
-      padding: 4px 12px;
+      font-size: 0.82rem;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      line-height: 1.2;
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.15;
     }
 
-    .meta {
+    .hero .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0 0 16px;
+      font-size: 1.02rem;
+      margin: 0 0 18px;
+      max-width: 600px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #062115;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+
+    .globe-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    #globeCanvas {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 36px rgba(62, 207, 142, 0.22));
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
     }
 
     section {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
+      border-radius: 16px;
+      padding: 30px 32px;
       margin-bottom: 28px;
     }
 
     h2 {
-      margin: 0 0 20px;
-      font-size: 1.35rem;
+      margin: 0 0 22px;
+      font-size: 1.38rem;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
+    /* Linha do tempo */
     .timeline {
       position: relative;
       padding-left: 28px;
@@ -85,9 +188,7 @@
       display: grid;
       gap: 24px;
     }
-
     .timeline-item { position: relative; }
-
     .timeline-item::before {
       content: "";
       position: absolute;
@@ -99,86 +200,151 @@
       background: var(--accent);
       border: 3px solid var(--surface);
     }
-
     .period {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
-
     .role {
       margin: 2px 0 4px;
       font-size: 1.08rem;
       font-weight: 700;
     }
-
     .org {
       color: var(--muted);
       margin: 0 0 8px;
     }
 
-    a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    a:hover { text-decoration: underline; }
-
+    /* Galeria de Mapas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
-
     .card {
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      background: var(--surface);
+      background: var(--surface-alt);
       display: flex;
       flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
     }
-
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
     .card img {
       width: 100%;
       height: 210px;
       object-fit: cover;
-      background: #eef2ef;
+      background: #0d1512;
       cursor: zoom-in;
       display: block;
     }
-
     .card-body { padding: 16px; }
     .card-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .card-body p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .card-body p { margin: 0; font-size: 0.91rem; color: var(--muted); }
 
     .method-note {
-      margin-top: 20px;
-      background: var(--bg);
+      margin-top: 22px;
+      background: var(--surface-alt);
       border-left: 4px solid var(--accent);
       padding: 14px 18px;
       border-radius: 0 8px 8px 0;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .method-note strong { color: var(--ink); }
+
+    /* Dashboard Café CONAB */
+    .upload-box {
+      border: 1.5px dashed var(--accent);
+      background: rgba(62, 207, 142, 0.06);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .upload-box p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .upload-box input[type="file"] {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .chart-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .chart-card h3 { margin: 0 0 12px; font-size: 0.96rem; color: var(--ink); }
+    .table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #0d1512;
+      color: var(--accent);
+      font-weight: 600;
     }
 
+    /* Expertises */
     .skills {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
-
     .skill-box {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
-      background: var(--bg);
+      background: var(--surface-alt);
     }
-
     .skill-box strong { display: block; margin-bottom: 6px; color: var(--ink); }
-    .skill-box span { font-size: 0.92rem; color: var(--muted); }
+    .skill-box span { font-size: 0.9rem; color: var(--muted); }
 
+    /* Publicações */
     .pubs {
       margin: 0;
       padding-left: 20px;
@@ -189,57 +355,91 @@
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 24px;
+      font-size: 0.93rem;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .gemini-credit {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--accent);
     }
 
+    /* Lightbox */
     dialog {
       border: none;
       border-radius: 12px;
       padding: 0;
       max-width: 92vw;
       max-height: 92vh;
-      background: #111;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      background: #070b0a;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
     }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
     dialog img {
       display: block;
       max-width: 92vw;
-      max-height: 85vh;
+      max-height: 84vh;
       object-fit: contain;
     }
     .modal-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #fff;
+      color: var(--ink);
       padding: 10px 16px;
       font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
     }
     .modal-bar button {
-      background: #fff;
-      color: #111;
+      background: var(--accent);
+      color: #062115;
       border: none;
       border-radius: 6px;
       padding: 6px 12px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
     }
   </style>
+  <!-- Bibliotecas para o Dashboard (Excel + Gráficos) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Geógrafa · UnB | CREA-DF 34775/D-DF</span>
-      <h1>Portfólio – Análises de Geoprocessamento</h1>
-      <p class="meta">
-        Elaborado por <strong>Thaynara Godoi</strong> (com apoio de Inteligência Artificial) · Data: <strong>28/12/2026</strong>
-      </p>
-      <p style="margin:0;">
-        Expertise em Sistemas de Informação Geográfica (SIG), sensoriamento remoto e análise multitemporal de uso e cobertura da terra.
-      </p>
-    </header>
 
+  <!-- HERO COM GLOBO EM ÓRBITA -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">Geógrafa · UnB | CREA-DF 34775/D-DF</span>
+        <h1>Thaynara Godoi<br>Geoprocessamento &amp; Sensoriamento Remoto</h1>
+        <p class="subtitle">
+          Portfólio de análises espaciais, cartografia temática, monitoramento ambiental e análise multitemporal de uso e cobertura da terra. Atualizado em <strong>28/12/2026</strong>.
+        </p>
+
+        <div class="contact-bar">
+          <a class="contact-chip" href="mailto:thaynaragodoi12@gmail.com">✉️ thaynaragodoi12@gmail.com</a>
+          <a class="contact-chip" href="https://wa.me/5561995112117" target="_blank" rel="noopener">📱 (61) 99511-2117</a>
+          <a class="contact-chip" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        </div>
+
+        <div class="hero-nav">
+          <a class="btn btn-primary" href="#mapas">Ver Mapas</a>
+          <a class="btn btn-outline" href="#dashboard">Dashboard Café (CONAB)</a>
+          <a class="btn btn-outline" href="#trajetoria">Trajetória</a>
+        </div>
+      </div>
+
+      <div class="globe-wrap">
+        <canvas id="globeCanvas" width="420" height="420" aria-label="Globo terrestre girando com satélite em órbita"></canvas>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- I. TRAJETÓRIA PROFISSIONAL -->
     <section id="trajetoria">
       <h2>I. Trajetória Profissional</h2>
       <div class="timeline">
@@ -248,7 +448,7 @@
           <div class="role">Estagiária em Geoprocessamento e Conservação</div>
           <p class="org">WWF-Brasil</p>
           <a href="https://wwfbr.awsassets.panda.org/downloads/catalogo_produtosdasociobiodiversidadecerrado_final.pdf" target="_blank" rel="noopener">
-            Produto final: Catálogo de Produtos da Sociobiodiversidade do Cerrado (PDF)
+            📄 Produto final: Catálogo de Produtos da Sociobiodiversidade do Cerrado (PDF)
           </a>
         </div>
 
@@ -266,6 +466,7 @@
       </div>
     </section>
 
+    <!-- II. MAPAS E ANÁLISES REALIZADAS -->
     <section id="mapas">
       <h2>II. Mapas e Análises Realizadas</h2>
       <div class="grid">
@@ -281,7 +482,7 @@
           <img src="mapa_02_Demonstrativo.png" alt="Demonstrativo de alteração da cobertura vegetal e análise agrícola Planet">
           <div class="card-body">
             <h3>Alteração da Cobertura Vegetal / Uso Agrícola</h3>
-            <p>Análise demonstrativa da dinâmica espacial e identificação de atividade agrícola (inclui referências a imagens de alta resolução Planet).</p>
+            <p>Análise demonstrativa da dinâmica espacial e identificação de atividade agrícola com imagens de alta resolução Planet.</p>
           </div>
         </article>
 
@@ -315,8 +516,58 @@
       </div>
     </section>
 
+    <!-- III. DASHBOARD INTERATIVO - PRODUÇÃO DE CAFÉ (CONAB) -->
+    <section id="dashboard">
+      <h2>III. Dashboard Interativo – Produção de Café (CONAB)</h2>
+      <div class="upload-box">
+        <div>
+          <strong>Carregue a planilha <code>produção_cafe_conab.xlsx</code></strong>
+          <p id="fileStatus">Selecione o arquivo Excel (.xlsx) ou CSV para gerar os indicadores, gráficos e tabela automaticamente no navegador.</p>
+        </div>
+        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" />
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi">
+          <div class="kpi-label">Registros</div>
+          <div class="kpi-value" id="kpiRows">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total (Coluna Numérica)</div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Média</div>
+          <div class="kpi-value" id="kpiAvg">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Maior Valor</div>
+          <div class="kpi-value" id="kpiMax">—</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3 id="barChartTitle">Distribuição por Categoria / Estado</h3>
+          <canvas id="barChart" height="220"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 id="lineChartTitle">Tendência / Série de Valores</h3>
+          <canvas id="lineChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="tableWrap" style="display:none;">
+        <table id="dataTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- IV. EXPERTISES -->
     <section id="expertises">
-      <h2>III. Expertises em Geoprocessamento</h2>
+      <h2>IV. Expertises em Geoprocessamento</h2>
       <div class="skills">
         <div class="skill-box">
           <strong>Fotointerpretação</strong>
@@ -337,8 +588,9 @@
       </div>
     </section>
 
+    <!-- V. PUBLICAÇÕES -->
     <section id="publicacoes">
-      <h2>IV. Publicações Realizadas</h2>
+      <h2>V. Publicações Realizadas</h2>
       <ul class="pubs">
         <li>Catálogo de Produtos da Sociobiodiversidade do Cerrado – WWF-Brasil, 2022.</li>
         <li>A Visibilidade das Religiões Afro-Brasileiras no DF – <em>In: Negritudes: Protagonismos, culturas e territorialidades</em>, 2022.</li>
@@ -348,10 +600,12 @@
     </section>
 
     <footer>
-      Desde já, agradeço a visita de todos.
+      <div>Desde já, agradeço a visita de todos.</div>
+      <div class="gemini-credit">Portfólio realizado com a ajuda do Gemini.</div>
     </footer>
-  </div>
+  </main>
 
+  <!-- MODAL DE ZOOM DOS MAPAS -->
   <dialog id="lightbox">
     <div class="modal-bar">
       <span id="lightbox-caption"></span>
@@ -361,6 +615,111 @@
   </dialog>
 
   <script>
+    /* =========================
+       1. GLOBO COM SATÉLITE
+       ========================= */
+    const canvas = document.getElementById("globeCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const cx = W / 2, cy = H / 2, R = 130;
+    let angle = 0;
+
+    // Pontos estilizados simulando continentes/grade
+    const points = [];
+    for (let lat = -75; lat <= 75; lat += 12) {
+      const step = lat === 0 ? 10 : Math.max(10, Math.round(12 / Math.cos(lat * Math.PI / 180)));
+      for (let lon = 0; lon < 360; lon += step) {
+        points.push({ lat: lat * Math.PI / 180, lon: lon * Math.PI / 180 });
+      }
+    }
+
+    function drawGlobe() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Atmosfera
+      const glow = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.28);
+      glow.addColorStop(0, "rgba(62, 207, 142, 0.25)");
+      glow.addColorStop(1, "rgba(62, 207, 142, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Esfera base
+      const sphereGrad = ctx.createRadialGradient(cx - 45, cy - 45, 20, cx, cy, R);
+      sphereGrad.addColorStop(0, "#1c4a38");
+      sphereGrad.addColorStop(1, "#081410");
+      ctx.fillStyle = sphereGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Órbita traseira do satélite
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.35);
+      ctx.strokeStyle = "rgba(62, 207, 142, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R + 48, 52, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Pontos da malha geográfica
+      points.forEach(p => {
+        const lon = p.lon + angle;
+        const x = Math.cos(p.lat) * Math.sin(lon);
+        const y = Math.sin(p.lat);
+        const z = Math.cos(p.lat) * Math.cos(lon);
+        if (z > 0) {
+          const px = cx + x * R;
+          const py = cy - y * R;
+          ctx.fillStyle = `rgba(62, 207, 142, ${0.25 + z * 0.65})`;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.3 + z * 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Órbita frontal + Satélite
+      const satA = angle * 2.1;
+      const sx = Math.cos(satA) * (R + 48);
+      const sy = Math.sin(satA) * 52;
+      const rot = -0.35;
+      const rx = cx + sx * Math.cos(rot) - sy * Math.sin(rot);
+      const ry = cy + sx * Math.sin(rot) + sy * Math.cos(rot);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.strokeStyle = "rgba(62, 207, 142, 0.65)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R + 48, 52, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      // Corpo do satélite
+      ctx.save();
+      ctx.translate(rx, ry);
+      ctx.rotate(rot + 0.5);
+      ctx.fillStyle = "#eef4f1";
+      ctx.fillRect(-5, -4, 10, 8);
+      ctx.fillStyle = "#3ecf8e";
+      ctx.fillRect(-16, -3, 9, 6);
+      ctx.fillRect(7, -3, 9, 6);
+      ctx.restore();
+
+      angle += 0.008;
+      requestAnimationFrame(drawGlobe);
+    }
+    drawGlobe();
+
+    /* =========================
+       2. LIGHTBOX DOS MAPAS
+       ========================= */
     const dialog = document.getElementById("lightbox");
     const modalImg = document.getElementById("lightbox-img");
     const modalCaption = document.getElementById("lightbox-caption");
@@ -378,6 +737,122 @@
     closeBtn.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
+    });
+
+    /* =========================
+       3. DASHBOARD CONAB (.xlsx)
+       ========================= */
+    let barChartInstance = null;
+    let lineChartInstance = null;
+
+    function formatNum(v) {
+      return Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+    }
+
+    document.getElementById("excelInput").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
+        const firstSheet = workbook.SheetNames[0];
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { defval: "" });
+
+        if (!rows.length) {
+          document.getElementById("fileStatus").textContent = "A planilha está vazia ou não pôde ser lida.";
+          return;
+        }
+
+        document.getElementById("fileStatus").textContent =
+          `Planilha carregada: ${file.name} (${rows.length} linhas · aba "${firstSheet}")`;
+
+        const headers = Object.keys(rows[0]);
+        const labelKey = headers.find(h => typeof rows[0][h] === "string") || headers[0];
+        const numKey = headers.find(h => rows.some(r => !isNaN(parseFloat(String(r[h]).replace(",", "."))) && r[h] !== ""));
+
+        const vals = numKey
+          ? rows.map(r => parseFloat(String(r[numKey]).replace(",", "."))).filter(v => !isNaN(v))
+          : [];
+
+        const total = vals.reduce((a, b) => a + b, 0);
+        const avg = vals.length ? total / vals.length : 0;
+        const max = vals.length ? Math.max(...vals) : 0;
+
+        document.getElementById("kpiRows").textContent = rows.length;
+        document.getElementById("kpiTotal").textContent = vals.length ? formatNum(total) : "—";
+        document.getElementById("kpiAvg").textContent = vals.length ? formatNum(avg) : "—";
+        document.getElementById("kpiMax").textContent = vals.length ? formatNum(max) : "—";
+
+        const labels = rows.slice(0, 15).map(r => String(r[labelKey] || ""));
+        const chartVals = rows.slice(0, 15).map(r => {
+          const n = parseFloat(String(r[numKey]).replace(",", "."));
+          return isNaN(n) ? 0 : n;
+        });
+
+        document.getElementById("barChartTitle").textContent = `${numKey || "Valor"} por ${labelKey}`;
+        document.getElementById("lineChartTitle").textContent = `Série de ${numKey || "Valores"}`;
+
+        if (barChartInstance) barChartInstance.destroy();
+        if (lineChartInstance) lineChartInstance.destroy();
+
+        barChartInstance = new Chart(document.getElementById("barChart"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: numKey || "Valor",
+              data: chartVals,
+              backgroundColor: "rgba(62, 207, 142, 0.72)",
+              borderColor: "#3ecf8e",
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#eef4f1" } } },
+            scales: {
+              x: { ticks: { color: "#9cb0a7" }, grid: { color: "#23332c" } },
+              y: { ticks: { color: "#9cb0a7" }, grid: { color: "#23332c" } }
+            }
+          }
+        });
+
+        lineChartInstance = new Chart(document.getElementById("lineChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{
+              label: numKey || "Valor",
+              data: chartVals,
+              borderColor: "#3ecf8e",
+              backgroundColor: "rgba(62, 207, 142, 0.15)",
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#eef4f1" } } },
+            scales: {
+              x: { ticks: { color: "#9cb0a7" }, grid: { color: "#23332c" } },
+              y: { ticks: { color: "#9cb0a7" }, grid: { color: "#23332c" } }
+            }
+          }
+        });
+
+        // Preenche tabela (primeiras 15 linhas)
+        const tableWrap = document.getElementById("tableWrap");
+        const thead = document.querySelector("#dataTable thead");
+        const tbody = document.querySelector("#dataTable tbody");
+        thead.innerHTML = "<tr>" + headers.map(h => `<th>${h}</th>`).join("") + "</tr>";
+        tbody.innerHTML = rows.slice(0, 15).map(r =>
+          "<tr>" + headers.map(h => `<td>${r[h]}</td>`).join("") + "</tr>"
+        ).join("");
+        tableWrap.style.display = "block";
+      };
+      reader.readAsArrayBuffer(file);
     });
   </script>
 </body>
